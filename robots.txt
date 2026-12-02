@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /lib/
+Disallow: /live2dw/
+
+Sitemap: https://chiungta.github.io/sitemap.xml

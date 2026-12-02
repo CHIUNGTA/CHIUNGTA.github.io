@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+
+
+
+  
+
+
+<html class="theme-next pisces use-motion" lang="zh-tw">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#222">
+
+
+
+  
+  
+    
+    
+  <script src="/lib/pace/pace.min.js?v=1.0.2"></script>
+  <link href="/lib/pace/pace-theme-minimal.min.css?v=1.0.2" rel="stylesheet">
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=5.1.4" rel="stylesheet" type="text/css" />
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=5.1.4">
+
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png?v=5.1.4">
+
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png?v=5.1.4">
+
+
+  <link rel="mask-icon" href="/images/logo.svg?v=5.1.4" color="#222">
+
+
+
+
+
+  <meta name="keywords" content="自動化," />
+
+
+
+
+
+
+
+
+
+
+<meta name="description" content="Mac mini 寬螢幕使用 RustDesk 遠端連線：免費自動辨識 iPad &#x2F; MacBook 並切換滿版 HiDPI 解析度教學 適用環境：Apple Silicon Mac（Mac mini &#x2F; Mac Studio &#x2F; MacBook，M1–M4 系列）搭配寬螢幕（如 21:9、32:9），使用 RustDesk 從 iPad Air &#x2F; iPa">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RustDesk 遠端連線：免費自動辨識 iPad與macbook自動調整解析度">
+<meta property="og:url" content="https://chiungta.github.io/2026/12/03/RustDesk%20%E9%81%A0%E7%AB%AF%E9%80%A3%E7%B7%9A%EF%BC%9A%E5%85%8D%E8%B2%BB%E8%87%AA%E5%8B%95%E8%BE%A8%E8%AD%98%20iPad%E8%88%87macbook%E8%87%AA%E5%8B%95%E8%AA%BF%E6%95%B4%E8%A7%A3%E6%9E%90%E5%BA%A6/index.html">
+<meta property="og:site_name" content="老達遊記">
+<meta property="og:description" content="Mac mini 寬螢幕使用 RustDesk 遠端連線：免費自動辨識 iPad &#x2F; MacBook 並切換滿版 HiDPI 解析度教學 適用環境：Apple Silicon Mac（Mac mini &#x2F; Mac Studio &#x2F; MacBook，M1–M4 系列）搭配寬螢幕（如 21:9、32:9），使用 RustDesk 從 iPad Air &#x2F; iPa">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://chiungta.github.io/image/IT/20261203/01-problem-vs-solution.jpg">
+<meta property="og:image" content="https://chiungta.github.io/image/IT/20261203/02-architecture-flow.jpg">
+<meta property="og:image" content="https://chiungta.github.io/image/IT/20261203/03-settings-guide.jpg">
+<meta property="article:published_time" content="2026-12-03T07:09:47.000Z">
+<meta property="article:modified_time" content="2026-12-03T07:09:47.000Z">
+<meta property="article:author" content="CHIUNG TA">
+<meta property="article:tag" content="自動化">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://chiungta.github.io/image/IT/20261203/01-problem-vs-solution.jpg">
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Pisces',
+    version: '5.1.4',
+    sidebar: {"position":"left","display":"post","offset":12,"b2t":false,"scrollpercent":true,"onmobile":false},
+    fancybox: true,
+    tabs: true,
+    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
+    duoshuo: {
+      userId: '0',
+      author: '博主'
+    },
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+
+  <link rel="canonical" href="https://chiungta.github.io/2026/12/03/RustDesk 遠端連線：免費自動辨識 iPad與macbook自動調整解析度/"/>
+
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-174277184-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-174277184-1');
+</script>
+
+
+  <title>RustDesk 遠端連線：免費自動辨識 iPad與macbook自動調整解析度 | 老達遊記</title>
+  
+
+
+
+
+
+
+
+
+<meta name="generator" content="Hexo 6.1.0"></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-tw">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">老達遊記</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <p class="site-subtitle"></p>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
+            
+            首頁
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
+            
+            關於
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
+            
+            標籤
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
+            
+            分類
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
+            
+            歸檔
+          </a>
+        </li>
+      
+
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
+            
+            檢索
+          </a>
+        </li>
+      
+    </ul>
+  
+
+  
+    <div class="site-search">
+      
+  <div class="popup search-popup local-search-popup">
+  <div class="local-search-header clearfix">
+    <span class="search-icon">
+      <i class="fa fa-search"></i>
+    </span>
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+    <div class="local-search-input-wrapper">
+      <input autocomplete="off"
+             placeholder="搜索..." spellcheck="false"
+             type="text" id="local-search-input">
+    </div>
+  </div>
+  <div id="local-search-result"></div>
+</div>
+
+
+
+    </div>
+  
+</nav>
+
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8427998035903970"
+     crossorigin="anonymous"></script>
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="https://chiungta.github.io/2026/12/03/RustDesk%20%E9%81%A0%E7%AB%AF%E9%80%A3%E7%B7%9A%EF%BC%9A%E5%85%8D%E8%B2%BB%E8%87%AA%E5%8B%95%E8%BE%A8%E8%AD%98%20iPad%E8%88%87macbook%E8%87%AA%E5%8B%95%E8%AA%BF%E6%95%B4%E8%A7%A3%E6%9E%90%E5%BA%A6/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="老達">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="/uploads/temp.jpg">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="老達遊記">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">RustDesk 遠端連線：免費自動辨識 iPad與macbook自動調整解析度</h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">發表於</span>
+              
+              <time title="創建於" itemprop="dateCreated datePublished" datetime="2026-12-03T07:09:47+00:00">
+                2026-12-03
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分類於</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E6%8A%80%E8%A1%93%E5%88%86%E4%BA%AB/" itemprop="url" rel="index">
+                    <span itemprop="name">技術分享</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+          
+
+          
+          
+
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <h1 id="Mac-mini-寬螢幕使用-RustDesk-遠端連線：免費自動辨識-iPad-x2F-MacBook-並切換滿版-HiDPI-解析度教學"><a href="#Mac-mini-寬螢幕使用-RustDesk-遠端連線：免費自動辨識-iPad-x2F-MacBook-並切換滿版-HiDPI-解析度教學" class="headerlink" title="Mac mini 寬螢幕使用 RustDesk 遠端連線：免費自動辨識 iPad &#x2F; MacBook 並切換滿版 HiDPI 解析度教學"></a>Mac mini 寬螢幕使用 RustDesk 遠端連線：免費自動辨識 iPad &#x2F; MacBook 並切換滿版 HiDPI 解析度教學</h1><p> <strong>適用環境</strong>：Apple Silicon Mac（Mac mini &#x2F; Mac Studio &#x2F; MacBook，M1–M4 系列）搭配寬螢幕（如 21:9、32:9），使用 <strong>RustDesk</strong> 從 <strong>iPad Air &#x2F; iPad Pro</strong> 或 <strong>MacBook</strong> 遠端連線。<br><strong>特色</strong>：<strong>100% 免費</strong>（不需購買 BetterDisplay Pro 或硬體螢幕欺騙器）、<strong>全自動辨識來源裝置</strong>、<strong>四邊零黑邊 Retina HiDPI</strong>、<strong>斷線自動還原原本寬螢幕與多螢幕排列</strong>。 </p>
+<p><img src="/image/IT/20261203/01-problem-vs-solution.jpg" alt="前後效果對比"></p>
+<hr>
+<h2 id="一、痛點與解決思路"><a href="#一、痛點與解決思路" class="headerlink" title="一、痛點與解決思路"></a>一、痛點與解決思路</h2><p>如果你平常在 Mac mini 接了一台 21:9（如 <code>2560×1080</code> 或 <code>3440×1440</code>）寬螢幕，用 iPad 或 MacBook 透過 RustDesk 連回家裡操作時，常會遇到兩個困擾：</p>
+<ol>
+<li><strong>上下黑邊（留白）過多</strong>：21:9 畫面塞進偏方正的 iPad（如 11 吋 iPad Air 為 <code>1.44:1</code>、13 吋為 <code>4:3</code>）或 16:10 的 MacBook，畫面會被壓縮成中間細細一條，字小又難點。</li>
+<li><strong>實體寬螢幕本身缺乏對應比例</strong>：就算用免費的 <code>displayplacer</code> 切換實體螢幕解析度，寬螢幕原生清單通常只有 <code>16:9</code>、<code>16:10</code> 或 <code>4:3</code>，沒有 11 吋 iPad 的 <code>1.44:1</code>，一定會有一邊留黑邊；如果只針對 iPad 調整，換 MacBook 連進來時比例又會跑掉。</li>
+</ol>
+<h3 id="為什麼這套免費方案能完美解決？"><a href="#為什麼這套免費方案能完美解決？" class="headerlink" title="為什麼這套免費方案能完美解決？"></a>為什麼這套免費方案能完美解決？</h3><p><img src="/image/IT/20261203/02-architecture-flow.jpg" alt="自動切換系統架構圖"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    A[&quot;遠端裝置連入 RustDesk&quot;] --&gt; B[&quot;LaunchAgent 偵測 --cm 行程&quot;]</span><br><span class="line">    B --&gt; C[&quot;rustdesk-peer-detect 讀取來源 ID&quot;]</span><br><span class="line">    C --&gt;|&quot;iPad Air ID&quot;| D1[&quot;建立 1475×1025 HiDPI 虛擬螢幕 (1.44:1)&quot;]</span><br><span class="line">    C --&gt;|&quot;MacBook Air ID&quot;| D2[&quot;建立 1680×1050 HiDPI 虛擬螢幕 (16:10)&quot;]</span><br><span class="line">    D1 --&gt; E[&quot;displayplacer 鏡像至主螢幕（視窗不跑位）&quot;]</span><br><span class="line">    D2 --&gt; E</span><br><span class="line">    E --&gt;|&quot;斷線約 4 秒後&quot;| F[&quot;關閉虛擬螢幕並還原 21:9 寬螢幕&quot;]</span><br></pre></td></tr></table></figure>
+
+<p>核心原理是結合三個 macOS 原生／免費能力：</p>
+<ol>
+<li><strong>原生虛擬螢幕（<code>CGVirtualDisplay</code>）</strong>：用約 90 行 Objective-C 編譯出一個極輕量程式，依裝置長寬比即時建立對應的 <strong>Retina HiDPI 虛擬螢幕</strong>。</li>
+<li><strong>鏡像取代（<code>displayplacer</code>）</strong>：將虛擬螢幕與實體主螢幕設為「鏡像」，並以虛擬螢幕為最佳化基準。這樣 <strong>所有開啟中的視窗不會跑位</strong>、RustDesk 會自動串流同一個主螢幕，而且永遠不會停用實體螢幕（不怕黑屏或要重插線）。</li>
+<li><strong>來源裝置辨識（macOS 輔助使用）</strong>：連線時透過小型工具讀取 RustDesk 連線視窗顯示的 <strong>來源 RustDesk ID</strong>，自動套用對應裝置的專屬比例；斷線後移除虛擬螢幕並自動還原原本的寬螢幕與多螢幕排列。</li>
+</ol>
+<hr>
+<h2 id="二、事前準備"><a href="#二、事前準備" class="headerlink" title="二、事前準備"></a>二、事前準備</h2><p>請確認你的被控端 Mac（例如 Mac mini）具備以下工具：</p>
+<ol>
+<li><strong>Homebrew</strong>（若尚未安裝，可至 <a target="_blank" rel="noopener" href="https://brew.sh/">brew.sh</a> 安裝）</li>
+<li><strong>Xcode Command Line Tools</strong>（用來編譯兩個輕量 Objective-C 小程式）：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">xcode-select --install</span><br></pre></td></tr></table></figure>
+<em>(若系統提示已安裝則可直接跳過)</em></li>
+<li><strong>RustDesk</strong> 已安裝於 <code>/Applications/RustDesk.app</code> 並能正常接受遠端連線。</li>
+</ol>
+<hr>
+<h2 id="三、完整設定步驟"><a href="#三、完整設定步驟" class="headerlink" title="三、完整設定步驟"></a>三、完整設定步驟</h2><h3 id="步驟-1：安裝-displayplacer-並查出你的主螢幕-ID"><a href="#步驟-1：安裝-displayplacer-並查出你的主螢幕-ID" class="headerlink" title="步驟 1：安裝 displayplacer 並查出你的主螢幕 ID"></a>步驟 1：安裝 <code>displayplacer</code> 並查出你的主螢幕 ID</h3><p>打開「終端機（Terminal）」，執行以下指令安裝 <code>displayplacer</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install displayplacer</span><br></pre></td></tr></table></figure>
+
+<p>接著查看你目前的螢幕清單：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">displayplacer list</span><br></pre></td></tr></table></figure>
+
+<p>找到標示為 <code>Origin: (0,0) - main display</code> 的主螢幕，記下它的 **<code>Persistent screen id</code>**（例如 <code>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</code>），以及最後一行 <code>displayplacer &quot;id:...&quot;</code> 的完整還原指令（等等會當作保底設定用）。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Persistent screen id: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX   &lt;-- 記下這串 ID</span><br><span class="line">Type: 34 inch external screen</span><br><span class="line">Resolution: 2560x1080</span><br><span class="line">Origin: (0,0) - main display</span><br><span class="line">...</span><br><span class="line">Execute the command below to set your screens to the current arrangement.</span><br><span class="line">displayplacer &quot;id:XXXXXXXX-... res:2560x1080 hz:75 color_depth:8 enabled:true scaling:off origin:(0,0) degree:0&quot;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="步驟-2：建立原生虛擬螢幕小程式（ipad-virtual-display）"><a href="#步驟-2：建立原生虛擬螢幕小程式（ipad-virtual-display）" class="headerlink" title="步驟 2：建立原生虛擬螢幕小程式（ipad-virtual-display）"></a>步驟 2：建立原生虛擬螢幕小程式（<code>ipad-virtual-display</code>）</h3><p>先建立腳本存放資料夾：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/Library/Scripts</span><br></pre></td></tr></table></figure>
+
+<p>建立原始碼檔案 <code>~/Library/Scripts/ipad-virtual-display.m</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> &lt;&lt; <span class="string">&#x27;EOF&#x27;</span> &gt; ~/Library/Scripts/ipad-virtual-display.m</span><br><span class="line"><span class="comment">#import &lt;Foundation/Foundation.h&gt;</span></span><br><span class="line"><span class="comment">#import &lt;CoreGraphics/CoreGraphics.h&gt;</span></span><br><span class="line"><span class="comment">#include &lt;signal.h&gt;</span></span><br><span class="line"></span><br><span class="line">@interface CGVirtualDisplayDescriptor : NSObject</span><br><span class="line">@property (nonatomic, strong) dispatch_queue_t queue;</span><br><span class="line">@property (nonatomic, copy) NSString *name;</span><br><span class="line">@property (nonatomic) uint32_t maxPixelsWide;</span><br><span class="line">@property (nonatomic) uint32_t maxPixelsHigh;</span><br><span class="line">@property (nonatomic) CGSize sizeInMillimeters;</span><br><span class="line">@property (nonatomic) uint32_t serialNum;</span><br><span class="line">@property (nonatomic) uint32_t productID;</span><br><span class="line">@property (nonatomic) uint32_t vendorID;</span><br><span class="line">@property (nonatomic, copy) void (^terminationHandler)(<span class="built_in">id</span>, <span class="built_in">id</span>);</span><br><span class="line">@end</span><br><span class="line"></span><br><span class="line">@interface CGVirtualDisplayMode : NSObject</span><br><span class="line">- (instancetype)initWithWidth:(NSUInteger)width height:(NSUInteger)height refreshRate:(double)refreshRate;</span><br><span class="line">@end</span><br><span class="line"></span><br><span class="line">@interface CGVirtualDisplaySettings : NSObject</span><br><span class="line">@property (nonatomic, strong) NSArray&lt;CGVirtualDisplayMode *&gt; *modes;</span><br><span class="line">@property (nonatomic) uint32_t hiDPI;</span><br><span class="line">@end</span><br><span class="line"></span><br><span class="line">@interface CGVirtualDisplay : NSObject</span><br><span class="line">@property (nonatomic, <span class="built_in">readonly</span>) CGDirectDisplayID displayID;</span><br><span class="line">- (instancetype)initWithDescriptor:(CGVirtualDisplayDescriptor *)descriptor;</span><br><span class="line">- (BOOL)applySettings:(CGVirtualDisplaySettings *)settings;</span><br><span class="line">@end</span><br><span class="line"></span><br><span class="line">static volatile sig_atomic_t gShouldExit = 0;</span><br><span class="line"></span><br><span class="line">static void handleSignal(int sig) &#123;</span><br><span class="line">    (void)sig;</span><br><span class="line">    gShouldExit = 1;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">int main(int argc, const char * argv[]) &#123;</span><br><span class="line">    @autoreleasepool &#123;</span><br><span class="line">        // 用法：ipad-virtual-display [邏輯寬度] [邏輯高度] [hiDPI:0|1] [顯示名稱]</span><br><span class="line">        NSUInteger logicalW = 1475;</span><br><span class="line">        NSUInteger logicalH = 1025;</span><br><span class="line">        uint32_t hiDPI = 1;</span><br><span class="line">        NSString *dispName = @<span class="string">&quot;Remote Virtual Display&quot;</span>;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (argc &gt;= 3) &#123;</span><br><span class="line">            logicalW = (NSUInteger)strtoul(argv[1], NULL, 10);</span><br><span class="line">            logicalH = (NSUInteger)strtoul(argv[2], NULL, 10);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> (argc &gt;= 4) &#123;</span><br><span class="line">            hiDPI = (uint32_t)strtoul(argv[3], NULL, 10);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> (argc &gt;= 5) &#123;</span><br><span class="line">            dispName = [NSString stringWithUTF8String:argv[4]];</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        Class descClass = NSClassFromString(@<span class="string">&quot;CGVirtualDisplayDescriptor&quot;</span>);</span><br><span class="line">        Class modeClass = NSClassFromString(@<span class="string">&quot;CGVirtualDisplayMode&quot;</span>);</span><br><span class="line">        Class settingsClass = NSClassFromString(@<span class="string">&quot;CGVirtualDisplaySettings&quot;</span>);</span><br><span class="line">        Class displayClass = NSClassFromString(@<span class="string">&quot;CGVirtualDisplay&quot;</span>);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (!descClass || !modeClass || !settingsClass || !displayClass) &#123;</span><br><span class="line">            fprintf(stderr, <span class="string">&quot;ERROR: CGVirtualDisplay API not available.\n&quot;</span>);</span><br><span class="line">            <span class="built_in">return</span> 1;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        uint32_t maxW = (uint32_t)(hiDPI ? logicalW * 2 : logicalW);</span><br><span class="line">        uint32_t maxH = (uint32_t)(hiDPI ? logicalH * 2 : logicalH);</span><br><span class="line"></span><br><span class="line">        // 依目標長寬比動態計算等比例實體尺寸 (mm)，讓 macOS 產生精準對應的 HiDPI 模式</span><br><span class="line">        double widthMm = 280.0;</span><br><span class="line">        double heightMm = widthMm * ((double)logicalH / (double)logicalW);</span><br><span class="line"></span><br><span class="line">        CGVirtualDisplayDescriptor *desc = [[descClass alloc] init];</span><br><span class="line">        desc.queue = dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0);</span><br><span class="line">        desc.name = dispName;</span><br><span class="line">        desc.maxPixelsWide = maxW;</span><br><span class="line">        desc.maxPixelsHigh = maxH;</span><br><span class="line">        desc.sizeInMillimeters = CGSizeMake(widthMm, heightMm);</span><br><span class="line">        desc.vendorID = 0x1234;</span><br><span class="line">        desc.productID = 0x5678;</span><br><span class="line">        desc.serialNum = 0x00014390; // 對應 displayplacer 的 Serial ID: s82832</span><br><span class="line"></span><br><span class="line">        CGVirtualDisplay *display = [[displayClass alloc] initWithDescriptor:desc];</span><br><span class="line">        <span class="keyword">if</span> (!display || display.displayID == 0) &#123;</span><br><span class="line">            fprintf(stderr, <span class="string">&quot;ERROR: Failed to create CGVirtualDisplay.\n&quot;</span>);</span><br><span class="line">            <span class="built_in">return</span> 2;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        NSMutableArray *modes = [NSMutableArray array];</span><br><span class="line">        [modes addObject:[[modeClass alloc] initWithWidth:logicalW height:logicalH refreshRate:60.0]];</span><br><span class="line"></span><br><span class="line">        CGVirtualDisplaySettings *settings = [[settingsClass alloc] init];</span><br><span class="line">        settings.hiDPI = hiDPI;</span><br><span class="line">        settings.modes = modes;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (![display applySettings:settings]) &#123;</span><br><span class="line">            fprintf(stderr, <span class="string">&quot;ERROR: Failed to apply CGVirtualDisplaySettings.\n&quot;</span>);</span><br><span class="line">            <span class="built_in">return</span> 3;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;DISPLAY_ID=%u\n&quot;</span>, display.displayID);</span><br><span class="line">        fflush(stdout);</span><br><span class="line"></span><br><span class="line">        signal(SIGTERM, handleSignal);</span><br><span class="line">        signal(SIGINT, handleSignal);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">while</span> (!gShouldExit) &#123;</span><br><span class="line">            [[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.5]];</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        display = nil;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">return</span> 0;</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
+
+<p>編譯成執行檔：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">clang -fobjc-arc -O2 -framework Foundation -framework CoreGraphics \</span><br><span class="line">  ~/Library/Scripts/ipad-virtual-display.m \</span><br><span class="line">  -o ~/Library/Scripts/ipad-virtual-display</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="步驟-3：建立-RustDesk-來源裝置-ID-偵測小程式（rustdesk-peer-detect）"><a href="#步驟-3：建立-RustDesk-來源裝置-ID-偵測小程式（rustdesk-peer-detect）" class="headerlink" title="步驟 3：建立 RustDesk 來源裝置 ID 偵測小程式（rustdesk-peer-detect）"></a>步驟 3：建立 RustDesk 來源裝置 ID 偵測小程式（<code>rustdesk-peer-detect</code>）</h3><p>這個小程式會透過 macOS 輔助使用 API，從 RustDesk 連線視窗（<code>RustDesk --cm</code>）中讀取目前連入者的 RustDesk ID。</p>
+<p>建立 <code>~/Library/Scripts/rustdesk-peer-detect.m</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> &lt;&lt; <span class="string">&#x27;EOF&#x27;</span> &gt; ~/Library/Scripts/rustdesk-peer-detect.m</span><br><span class="line"><span class="comment">#import &lt;Foundation/Foundation.h&gt;</span></span><br><span class="line"><span class="comment">#import &lt;ApplicationServices/ApplicationServices.h&gt;</span></span><br><span class="line"></span><br><span class="line">static void collectStrings(AXUIElementRef element, NSMutableArray&lt;NSString *&gt; *out, int depth) &#123;</span><br><span class="line">    <span class="keyword">if</span> (!element || depth &gt; 25) <span class="built_in">return</span>;</span><br><span class="line"></span><br><span class="line">    NSArray *textAttrs = @[</span><br><span class="line">        (__bridge NSString *)kAXTitleAttribute,</span><br><span class="line">        (__bridge NSString *)kAXValueAttribute,</span><br><span class="line">        (__bridge NSString *)kAXDescriptionAttribute,</span><br><span class="line">        (__bridge NSString *)kAXHelpAttribute,</span><br><span class="line">        @<span class="string">&quot;AXLabel&quot;</span></span><br><span class="line">    ];</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (NSString *attr <span class="keyword">in</span> textAttrs) &#123;</span><br><span class="line">        CFTypeRef val = NULL;</span><br><span class="line">        <span class="keyword">if</span> (AXUIElementCopyAttributeValue(element, (__bridge CFStringRef)attr, &amp;val) == kAXErrorSuccess &amp;&amp; val) &#123;</span><br><span class="line">            <span class="keyword">if</span> (CFGetTypeID(val) == CFStringGetTypeID()) &#123;</span><br><span class="line">                NSString *s = [(__bridge NSString *)val stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];</span><br><span class="line">                <span class="keyword">if</span> (s.length &gt; 0 &amp;&amp; ![out containsObject:s]) &#123;</span><br><span class="line">                    [out addObject:s];</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            CFRelease(val);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    CFTypeRef childrenRef = NULL;</span><br><span class="line">    <span class="keyword">if</span> (AXUIElementCopyAttributeValue(element, kAXChildrenAttribute, &amp;childrenRef) == kAXErrorSuccess &amp;&amp; childrenRef) &#123;</span><br><span class="line">        <span class="keyword">if</span> (CFGetTypeID(childrenRef) == CFArrayGetTypeID()) &#123;</span><br><span class="line">            CFArrayRef children = (CFArrayRef)childrenRef;</span><br><span class="line">            CFIndex count = CFArrayGetCount(children);</span><br><span class="line">            <span class="keyword">for</span> (CFIndex i = 0; i &lt; count; i++) &#123;</span><br><span class="line">                AXUIElementRef child = (AXUIElementRef)CFArrayGetValueAtIndex(children, i);</span><br><span class="line">                collectStrings(child, out, depth + 1);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        CFRelease(childrenRef);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">int main(int argc, const char * argv[]) &#123;</span><br><span class="line">    @autoreleasepool &#123;</span><br><span class="line">        pid_t targetPid = 0;</span><br><span class="line">        <span class="keyword">for</span> (int i = 1; i &lt; argc; i++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (strcmp(argv[i], <span class="string">&quot;--check&quot;</span>) == 0) &#123;</span><br><span class="line">                BOOL trusted = AXIsProcessTrusted();</span><br><span class="line">                <span class="built_in">printf</span>(<span class="string">&quot;AX_TRUSTED=%s\n&quot;</span>, trusted ? <span class="string">&quot;YES&quot;</span> : <span class="string">&quot;NO&quot;</span>);</span><br><span class="line">                <span class="built_in">return</span> trusted ? 0 : 2;</span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                targetPid = (pid_t)atoi(argv[i]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (!AXIsProcessTrusted()) &#123;</span><br><span class="line">            fprintf(stderr, <span class="string">&quot;AX_NOT_TRUSTED\n&quot;</span>);</span><br><span class="line">            <span class="built_in">return</span> 2;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (targetPid &lt;= 0) &#123;</span><br><span class="line">            fprintf(stderr, <span class="string">&quot;Usage: rustdesk-peer-detect [--check|&lt;cm_pid&gt;]\n&quot;</span>);</span><br><span class="line">            <span class="built_in">return</span> 1;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        AXUIElementRef app = AXUIElementCreateApplication(targetPid);</span><br><span class="line">        <span class="keyword">if</span> (!app) &#123;</span><br><span class="line">            fprintf(stderr, <span class="string">&quot;ERROR: Cannot create AXUIElement for pid %d\n&quot;</span>, targetPid);</span><br><span class="line">            <span class="built_in">return</span> 1;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        // 啟用 Flutter / Electron 的 Accessibility Semantics 節點</span><br><span class="line">        AXUIElementSetAttributeValue(app, CFSTR(<span class="string">&quot;AXEnhancedUserInterface&quot;</span>), kCFBooleanTrue);</span><br><span class="line">        AXUIElementSetAttributeValue(app, CFSTR(<span class="string">&quot;AXManualAccessibility&quot;</span>), kCFBooleanTrue);</span><br><span class="line">        usleep(150000);</span><br><span class="line"></span><br><span class="line">        NSMutableArray&lt;NSString *&gt; *strings = [NSMutableArray array];</span><br><span class="line"></span><br><span class="line">        CFTypeRef windowsRef = NULL;</span><br><span class="line">        <span class="keyword">if</span> (AXUIElementCopyAttributeValue(app, kAXWindowsAttribute, &amp;windowsRef) == kAXErrorSuccess &amp;&amp; windowsRef) &#123;</span><br><span class="line">            <span class="keyword">if</span> (CFGetTypeID(windowsRef) == CFArrayGetTypeID()) &#123;</span><br><span class="line">                CFArrayRef windows = (CFArrayRef)windowsRef;</span><br><span class="line">                CFIndex count = CFArrayGetCount(windows);</span><br><span class="line">                <span class="keyword">for</span> (CFIndex i = 0; i &lt; count; i++) &#123;</span><br><span class="line">                    AXUIElementRef win = (AXUIElementRef)CFArrayGetValueAtIndex(windows, i);</span><br><span class="line">                    collectStrings(win, strings, 0);</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            CFRelease(windowsRef);</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (strings.count == 0) &#123;</span><br><span class="line">            collectStrings(app, strings, 0);</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        CFRelease(app);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span> (NSString *s <span class="keyword">in</span> strings) &#123;</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;%s\n&quot;</span>, [s UTF8String]);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="built_in">return</span> strings.count &gt; 0 ? 0 : 3;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
+
+<p>編譯成執行檔：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">clang -fobjc-arc -O2 -framework Foundation -framework ApplicationServices \</span><br><span class="line">  ~/Library/Scripts/rustdesk-peer-detect.m \</span><br><span class="line">  -o ~/Library/Scripts/rustdesk-peer-detect</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="步驟-4：建立多裝置自動切換腳本（rustdesk-display-switch-sh）"><a href="#步驟-4：建立多裝置自動切換腳本（rustdesk-display-switch-sh）" class="headerlink" title="步驟 4：建立多裝置自動切換腳本（rustdesk-display-switch.sh）"></a>步驟 4：建立多裝置自動切換腳本（<code>rustdesk-display-switch.sh</code>）</h3><blockquote>
+<p><strong>請記得替換腳本開頭的 3 個設定值</strong>：</p>
+<ul>
+<li><code>MAIN_DISPLAY_ID</code>：填入步驟 1 查到的主螢幕 <code>Persistent screen id</code></li>
+<li><code>MACBOOK_IDS</code>：填入你的 MacBook RustDesk ID（可在 MacBook 的 RustDesk 主畫面看到）</li>
+<li><code>FALLBACK_NORMAL_ARGS</code>：填入步驟 1 <code>displayplacer list</code> 最後一行的原始設定</li>
+</ul>
+</blockquote>
+<h4 id="常見-Apple-裝置最佳滿版-HiDPI-解析度對照表"><a href="#常見-Apple-裝置最佳滿版-HiDPI-解析度對照表" class="headerlink" title="常見 Apple 裝置最佳滿版 HiDPI 解析度對照表"></a>常見 Apple 裝置最佳滿版 HiDPI 解析度對照表</h4><table>
+<thead>
+<tr>
+<th align="left">遠端裝置</th>
+<th align="center">原生解析度</th>
+<th align="center">螢幕比例</th>
+<th align="center">建議 HiDPI 邏輯解析度（<code>W × H</code>）</th>
+<th align="left">備註</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>iPad Air 11 吋（M2 &#x2F; M3）</strong></td>
+<td align="center"><code>2360×1640</code></td>
+<td align="center"><code>1.44:1</code></td>
+<td align="center">**<code>1475×1025</code>**（適中）<br><code>1180×820</code>（字體大）<br><code>1652×1148</code>（空間大）</td>
+<td align="left">四邊完全無黑邊</td>
+</tr>
+<tr>
+<td align="left"><strong>iPad Air &#x2F; Pro 13 吋</strong></td>
+<td align="center"><code>2732×2048</code></td>
+<td align="center"><code>4:3</code> (<code>1.33:1</code>)</td>
+<td align="center">**<code>1366×1024</code>**（原生大小）<br><code>1600×1200</code>（空間大）</td>
+<td align="left">四邊完全無黑邊</td>
+</tr>
+<tr>
+<td align="left"><strong>iPad Pro 11 吋（M4）</strong></td>
+<td align="center"><code>2420×1668</code></td>
+<td align="center"><code>1.45:1</code></td>
+<td align="center"><strong><code>1452×1000</code></strong> 或 <code>1210×834</code></td>
+<td align="left">四邊完全無黑邊</td>
+</tr>
+<tr>
+<td align="left"><strong>MacBook Air 13 吋（M1）</strong></td>
+<td align="center"><code>2560×1600</code></td>
+<td align="center"><code>16:10</code></td>
+<td align="center">**<code>1680×1050</code>**（更多空間）<br><code>1440×900</code>（預設大小）</td>
+<td align="left">16:10 全螢幕滿版</td>
+</tr>
+<tr>
+<td align="left"><strong>MacBook Air 13 &#x2F; 15 吋（M2–M4）</strong></td>
+<td align="center"><code>2560×1664</code> &#x2F; <code>2880×1864</code></td>
+<td align="center">約 <code>16:10</code></td>
+<td align="center"><strong><code>1680×1050</code></strong> 或 <code>1440×900</code></td>
+<td align="left">扣除瀏海區正好滿版</td>
+</tr>
+<tr>
+<td align="left"><strong>一般 16:9 筆電 &#x2F; 螢幕</strong></td>
+<td align="center"><code>1920×1080</code> &#x2F; <code>2560×1440</code></td>
+<td align="center"><code>16:9</code></td>
+<td align="center"><strong><code>1920×1080</code></strong> 或 <code>1600×900</code></td>
+<td align="left">16:9 全螢幕滿版</td>
+</tr>
+</tbody></table>
+<p>建立 <code>~/Library/Scripts/rustdesk-display-switch.sh</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br><span class="line">243</span><br><span class="line">244</span><br><span class="line">245</span><br><span class="line">246</span><br><span class="line">247</span><br><span class="line">248</span><br><span class="line">249</span><br><span class="line">250</span><br><span class="line">251</span><br><span class="line">252</span><br><span class="line">253</span><br><span class="line">254</span><br><span class="line">255</span><br><span class="line">256</span><br><span class="line">257</span><br><span class="line">258</span><br><span class="line">259</span><br><span class="line">260</span><br><span class="line">261</span><br><span class="line">262</span><br><span class="line">263</span><br><span class="line">264</span><br><span class="line">265</span><br><span class="line">266</span><br><span class="line">267</span><br><span class="line">268</span><br><span class="line">269</span><br><span class="line">270</span><br><span class="line">271</span><br><span class="line">272</span><br><span class="line">273</span><br><span class="line">274</span><br><span class="line">275</span><br><span class="line">276</span><br><span class="line">277</span><br><span class="line">278</span><br><span class="line">279</span><br><span class="line">280</span><br><span class="line">281</span><br><span class="line">282</span><br><span class="line">283</span><br><span class="line">284</span><br><span class="line">285</span><br><span class="line">286</span><br><span class="line">287</span><br><span class="line">288</span><br><span class="line">289</span><br><span class="line">290</span><br><span class="line">291</span><br><span class="line">292</span><br><span class="line">293</span><br><span class="line">294</span><br><span class="line">295</span><br><span class="line">296</span><br><span class="line">297</span><br><span class="line">298</span><br><span class="line">299</span><br><span class="line">300</span><br><span class="line">301</span><br><span class="line">302</span><br><span class="line">303</span><br><span class="line">304</span><br><span class="line">305</span><br><span class="line">306</span><br><span class="line">307</span><br><span class="line">308</span><br><span class="line">309</span><br><span class="line">310</span><br><span class="line">311</span><br><span class="line">312</span><br><span class="line">313</span><br><span class="line">314</span><br><span class="line">315</span><br><span class="line">316</span><br><span class="line">317</span><br><span class="line">318</span><br><span class="line">319</span><br><span class="line">320</span><br><span class="line">321</span><br><span class="line">322</span><br><span class="line">323</span><br><span class="line">324</span><br><span class="line">325</span><br><span class="line">326</span><br><span class="line">327</span><br><span class="line">328</span><br><span class="line">329</span><br><span class="line">330</span><br><span class="line">331</span><br><span class="line">332</span><br><span class="line">333</span><br><span class="line">334</span><br><span class="line">335</span><br><span class="line">336</span><br><span class="line">337</span><br><span class="line">338</span><br><span class="line">339</span><br><span class="line">340</span><br><span class="line">341</span><br><span class="line">342</span><br><span class="line">343</span><br><span class="line">344</span><br><span class="line">345</span><br><span class="line">346</span><br><span class="line">347</span><br><span class="line">348</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> &lt;&lt; <span class="string">&#x27;EOF&#x27;</span> &gt; ~/Library/Scripts/rustdesk-display-switch.sh</span><br><span class="line"><span class="comment">#!/bin/bash</span></span><br><span class="line"><span class="comment"># 自動偵測 RustDesk 連入裝置（讀取連線視窗中的來源 ID）並切換對應滿版 HiDPI 虛擬螢幕</span></span><br><span class="line"><span class="comment"># 用法：</span></span><br><span class="line"><span class="comment">#   rustdesk-display-switch.sh            # 背景持續監控（供 LaunchAgent 呼叫）</span></span><br><span class="line"><span class="comment">#   rustdesk-display-switch.sh --ipad     # 手動切換為 iPad 模式</span></span><br><span class="line"><span class="comment">#   rustdesk-display-switch.sh --macbook  # 手動切換為 MacBook 模式</span></span><br><span class="line"><span class="comment">#   rustdesk-display-switch.sh --normal   # 手動恢復為寬螢幕</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">set</span> -u</span><br><span class="line"></span><br><span class="line"><span class="built_in">export</span> PATH=<span class="string">&quot;/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin&quot;</span></span><br><span class="line"></span><br><span class="line">DISPLAYPLACER=<span class="string">&quot;/opt/homebrew/bin/displayplacer&quot;</span></span><br><span class="line">VDISP_BIN=<span class="string">&quot;<span class="variable">$HOME</span>/Library/Scripts/ipad-virtual-display&quot;</span></span><br><span class="line">PEER_DETECT_BIN=<span class="string">&quot;<span class="variable">$HOME</span>/Library/Scripts/rustdesk-peer-detect&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># =====================================================================</span></span><br><span class="line"><span class="comment"># 請依自己的環境修改以下設定</span></span><br><span class="line"><span class="comment"># =====================================================================</span></span><br><span class="line">MAIN_DISPLAY_ID=<span class="string">&quot;請換成步驟1查到的主螢幕_PERSISTENT_ID&quot;</span></span><br><span class="line">VDISP_SERIAL_ID=<span class="string">&quot;s82832&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 裝置 RustDesk ID 清單（同類型多台裝置請用空格分隔，例如 &quot;123456789 987654321&quot;）</span></span><br><span class="line">MACBOOK_IDS=<span class="string">&quot;請換成你的MacBook_RustDesk_ID&quot;</span></span><br><span class="line">IPAD_IDS=<span class="string">&quot;&quot;</span>   <span class="comment"># 可留空（未列於 MACBOOK_IDS 的裝置將預設套用 iPad 模式）</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># iPad 滿版設定（預設為 11 吋 iPad Air M3 的 1.439:1 HiDPI）</span></span><br><span class="line">IPAD_W=<span class="string">&quot;1475&quot;</span></span><br><span class="line">IPAD_H=<span class="string">&quot;1025&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># MacBook 滿版設定（預設為 13 吋 MacBook Air 的 16:10 HiDPI）</span></span><br><span class="line">MBA_W=<span class="string">&quot;1680&quot;</span></span><br><span class="line">MBA_H=<span class="string">&quot;1050&quot;</span></span><br><span class="line"></span><br><span class="line">VDISP_HZ=<span class="string">&quot;60&quot;</span></span><br><span class="line">VDISP_HIDPI=<span class="string">&quot;1&quot;</span></span><br><span class="line">VDISP_SCALING=<span class="string">&quot;on&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 預設保底還原設定（請換成步驟 1 `displayplacer list` 最後一行引號內的參數；平時會優先還原連入前自動備份的排列）</span></span><br><span class="line">FALLBACK_NORMAL_ARGS=(</span><br><span class="line">  <span class="string">&quot;id:請換成步驟1查到的主螢幕_PERSISTENT_ID res:2560x1080 hz:75 color_depth:8 enabled:true scaling:off origin:(0,0) degree:0&quot;</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">POLL_INTERVAL=2        <span class="comment"># 每 2 秒檢查一次 RustDesk 連線狀態</span></span><br><span class="line">CONNECT_DEBOUNCE=2     <span class="comment"># 偵測到連線後確認 2 秒再切換</span></span><br><span class="line">DISCONNECT_DEBOUNCE=4  <span class="comment"># 斷線後等待 4 秒再恢復（避免短暫重連造成螢幕閃爍）</span></span><br><span class="line"></span><br><span class="line">STATE_DIR=<span class="string">&quot;<span class="variable">$HOME</span>/Library/Application Support/rustdesk-display-switch&quot;</span></span><br><span class="line">RESTORE_FILE=<span class="string">&quot;<span class="variable">$STATE_DIR</span>/restore.args&quot;</span></span><br><span class="line">VDISP_PID_FILE=<span class="string">&quot;<span class="variable">$STATE_DIR</span>/vdisp.pid&quot;</span></span><br><span class="line">LOG_FILE=<span class="string">&quot;<span class="variable">$HOME</span>/Library/Logs/rustdesk-display-switch.log&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">mkdir</span> -p <span class="string">&quot;<span class="variable">$STATE_DIR</span>&quot;</span> <span class="string">&quot;<span class="subst">$(dirname <span class="string">&quot;<span class="variable">$LOG_FILE</span>&quot;</span>)</span>&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">log</span></span>() &#123;</span><br><span class="line">  <span class="built_in">printf</span> <span class="string">&#x27;[%s] %s\n&#x27;</span> <span class="string">&quot;<span class="subst">$(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)</span>&quot;</span> <span class="string">&quot;$*&quot;</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">get_cm_pid</span></span>() &#123;</span><br><span class="line">  pgrep -f <span class="string">&quot;/MacOS/RustDesk.*--cm&quot;</span> 2&gt;/dev/null | <span class="built_in">head</span> -n 1 || <span class="literal">true</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">is_rustdesk_connected</span></span>() &#123;</span><br><span class="line">  [ -n <span class="string">&quot;<span class="subst">$(get_cm_pid)</span>&quot;</span> ]</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">is_vdisp_running</span></span>() &#123;</span><br><span class="line">  <span class="keyword">if</span> [ -f <span class="string">&quot;<span class="variable">$VDISP_PID_FILE</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">local</span> pid</span><br><span class="line">    pid=<span class="string">&quot;<span class="subst">$(cat <span class="string">&quot;<span class="variable">$VDISP_PID_FILE</span>&quot;</span> 2&gt;/dev/null || true)</span>&quot;</span></span><br><span class="line">    <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$pid</span>&quot;</span> ] &amp;&amp; <span class="built_in">kill</span> -0 <span class="string">&quot;<span class="variable">$pid</span>&quot;</span> 2&gt;/dev/null; <span class="keyword">then</span></span><br><span class="line">      <span class="built_in">return</span> 0</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line">  pgrep -x <span class="string">&quot;ipad-virtual-display&quot;</span> &gt;/dev/null 2&gt;&amp;1</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">stop_vdisp</span></span>() &#123;</span><br><span class="line">  <span class="keyword">if</span> [ -f <span class="string">&quot;<span class="variable">$VDISP_PID_FILE</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">local</span> pid</span><br><span class="line">    pid=<span class="string">&quot;<span class="subst">$(cat <span class="string">&quot;<span class="variable">$VDISP_PID_FILE</span>&quot;</span> 2&gt;/dev/null || true)</span>&quot;</span></span><br><span class="line">    <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$pid</span>&quot;</span> ] &amp;&amp; <span class="built_in">kill</span> -0 <span class="string">&quot;<span class="variable">$pid</span>&quot;</span> 2&gt;/dev/null; <span class="keyword">then</span></span><br><span class="line">      <span class="built_in">kill</span> -TERM <span class="string">&quot;<span class="variable">$pid</span>&quot;</span> 2&gt;/dev/null || <span class="literal">true</span></span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">    <span class="built_in">rm</span> -f <span class="string">&quot;<span class="variable">$VDISP_PID_FILE</span>&quot;</span></span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line">  pkill -TERM -x <span class="string">&quot;ipad-virtual-display&quot;</span> 2&gt;/dev/null || <span class="literal">true</span></span><br><span class="line">  <span class="built_in">sleep</span> 1</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">get_main_resolution</span></span>() &#123;</span><br><span class="line">  <span class="string">&quot;<span class="variable">$DISPLAYPLACER</span>&quot;</span> list 2&gt;/dev/null | awk -v <span class="built_in">id</span>=<span class="string">&quot;<span class="variable">$MAIN_DISPLAY_ID</span>&quot;</span> <span class="string">&#x27;</span></span><br><span class="line"><span class="string">    $0 ~ (&quot;Persistent screen id: &quot; id) &#123; found = 1; next &#125;</span></span><br><span class="line"><span class="string">    found &amp;&amp; /^Resolution: / &#123; print $2; exit &#125;</span></span><br><span class="line"><span class="string">    found &amp;&amp; /^Persistent screen id:/ &#123; exit &#125;</span></span><br><span class="line"><span class="string">  &#x27;</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">get_vdisp_persistent_id</span></span>() &#123;</span><br><span class="line">  <span class="string">&quot;<span class="variable">$DISPLAYPLACER</span>&quot;</span> list 2&gt;/dev/null | awk -v ser=<span class="string">&quot;<span class="variable">$VDISP_SERIAL_ID</span>&quot;</span> <span class="string">&#x27;</span></span><br><span class="line"><span class="string">    /^Persistent screen id: / &#123; pid = $4 &#125;</span></span><br><span class="line"><span class="string">    $0 ~ (&quot;Serial screen id: &quot; ser) &#123; print pid; exit &#125;</span></span><br><span class="line"><span class="string">  &#x27;</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">id_in_list</span></span>() &#123;</span><br><span class="line">  <span class="built_in">local</span> needle=<span class="string">&quot;<span class="variable">$1</span>&quot;</span></span><br><span class="line">  <span class="built_in">local</span> list=<span class="string">&quot;<span class="variable">$2</span>&quot;</span></span><br><span class="line">  <span class="built_in">local</span> item</span><br><span class="line">  <span class="keyword">for</span> item <span class="keyword">in</span> <span class="variable">$list</span>; <span class="keyword">do</span></span><br><span class="line">    <span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$item</span>&quot;</span> = <span class="string">&quot;<span class="variable">$needle</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">      <span class="built_in">return</span> 0</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">  <span class="keyword">done</span></span><br><span class="line">  <span class="built_in">return</span> 1</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">detect_peer_info</span></span>() &#123;</span><br><span class="line">  <span class="built_in">local</span> cm_pid</span><br><span class="line">  cm_pid=<span class="string">&quot;<span class="subst">$(get_cm_pid)</span>&quot;</span></span><br><span class="line">  <span class="keyword">if</span> [ -z <span class="string">&quot;<span class="variable">$cm_pid</span>&quot;</span> ] || [ ! -x <span class="string">&quot;<span class="variable">$PEER_DETECT_BIN</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">return</span> 1</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">local</span> attempt raw peer_id</span><br><span class="line">  <span class="keyword">for</span> attempt <span class="keyword">in</span> 1 2 3 4 5 6; <span class="keyword">do</span></span><br><span class="line">    raw=<span class="string">&quot;<span class="subst">$(<span class="string">&quot;<span class="variable">$PEER_DETECT_BIN</span>&quot;</span> <span class="string">&quot;<span class="variable">$cm_pid</span>&quot;</span> 2&gt;/dev/null || true)</span>&quot;</span></span><br><span class="line">    <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$raw</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">      peer_id=<span class="string">&quot;<span class="subst">$(printf &#x27;%s\n&#x27; <span class="string">&quot;<span class="variable">$raw</span>&quot;</span> | sed -nE &#x27;s/.*\(([0-9]&#123;6,12&#125;)</span>\).*/\1/p; s/^([0-9]&#123;6,12&#125;) - RustDesk.*/\1/p&#x27; | head -n 1)&quot;</span></span><br><span class="line">      <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$peer_id</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">        <span class="built_in">printf</span> <span class="string">&#x27;%s\n&#x27;</span> <span class="string">&quot;<span class="variable">$peer_id</span>&quot;</span></span><br><span class="line">        <span class="built_in">return</span> 0</span><br><span class="line">      <span class="keyword">fi</span></span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">    <span class="built_in">sleep</span> 0.5</span><br><span class="line">  <span class="keyword">done</span></span><br><span class="line">  <span class="built_in">return</span> 1</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">resolve_profile_for_current_peer</span></span>() &#123;</span><br><span class="line">  <span class="built_in">local</span> peer_id</span><br><span class="line">  peer_id=<span class="string">&quot;<span class="subst">$(detect_peer_info || true)</span>&quot;</span></span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$peer_id</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;辨識到來源裝置 RustDesk ID：<span class="variable">$&#123;peer_id&#125;</span>&quot;</span> &gt;&amp;2</span><br><span class="line">    <span class="keyword">if</span> id_in_list <span class="string">&quot;<span class="variable">$peer_id</span>&quot;</span> <span class="string">&quot;<span class="variable">$MACBOOK_IDS</span>&quot;</span>; <span class="keyword">then</span></span><br><span class="line">      <span class="built_in">printf</span> <span class="string">&#x27;macbook\n&#x27;</span></span><br><span class="line">      <span class="built_in">return</span> 0</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">    <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$IPAD_IDS</span>&quot;</span> ] &amp;&amp; id_in_list <span class="string">&quot;<span class="variable">$peer_id</span>&quot;</span> <span class="string">&quot;<span class="variable">$IPAD_IDS</span>&quot;</span>; <span class="keyword">then</span></span><br><span class="line">      <span class="built_in">printf</span> <span class="string">&#x27;ipad\n&#x27;</span></span><br><span class="line">      <span class="built_in">return</span> 0</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;ID <span class="variable">$&#123;peer_id&#125;</span> 未列於 MacBook 清單，套用預設 iPad 模式。&quot;</span> &gt;&amp;2</span><br><span class="line">    <span class="built_in">printf</span> <span class="string">&#x27;ipad\n&#x27;</span></span><br><span class="line">    <span class="built_in">return</span> 0</span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;警告：未能從連線視窗讀到來源 ID，套用預設 iPad 模式。&quot;</span> &gt;&amp;2</span><br><span class="line">    <span class="built_in">printf</span> <span class="string">&#x27;ipad\n&#x27;</span></span><br><span class="line">    <span class="built_in">return</span> 0</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">save_current_layout</span></span>() &#123;</span><br><span class="line">  <span class="keyword">if</span> is_vdisp_running || [ -n <span class="string">&quot;<span class="subst">$(get_vdisp_persistent_id)</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;虛擬螢幕已在運作中，保留既有還原檔。&quot;</span></span><br><span class="line">    <span class="built_in">return</span> 0</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">local</span> current_res</span><br><span class="line">  current_res=<span class="string">&quot;<span class="subst">$(get_main_resolution)</span>&quot;</span></span><br><span class="line">  <span class="keyword">if</span> [ -z <span class="string">&quot;<span class="variable">$current_res</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;警告：無法讀取主螢幕目前解析度，略過備份。&quot;</span></span><br><span class="line">    <span class="built_in">return</span> 1</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">local</span> cmd_line</span><br><span class="line">  cmd_line=<span class="string">&quot;<span class="subst">$(<span class="string">&quot;<span class="variable">$DISPLAYPLACER</span>&quot;</span> list 2&gt;/dev/null | grep &#x27;^displayplacer &#x27; | tail -n 1)</span>&quot;</span></span><br><span class="line">  <span class="keyword">if</span> [ -z <span class="string">&quot;<span class="variable">$cmd_line</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;警告：無法從 displayplacer list 取得目前排列，將使用預設保底設定。&quot;</span></span><br><span class="line">    <span class="built_in">return</span> 1</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">printf</span> <span class="string">&#x27;%s\n&#x27;</span> <span class="string">&quot;<span class="variable">$cmd_line</span>&quot;</span> | awk -F<span class="string">&#x27;&quot;&#x27;</span> <span class="string">&#x27;&#123; for (i = 2; i &lt;= NF; i += 2) print $i &#125;&#x27;</span> &gt; <span class="string">&quot;<span class="variable">$RESTORE_FILE</span>&quot;</span></span><br><span class="line">  <span class="built_in">log</span> <span class="string">&quot;已備份連入前螢幕設定（主螢幕：<span class="variable">$&#123;current_res&#125;</span>）。&quot;</span></span><br><span class="line">  <span class="built_in">return</span> 0</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">switch_to_profile</span></span>() &#123;</span><br><span class="line">  <span class="built_in">local</span> profile=<span class="string">&quot;<span class="variable">$1</span>&quot;</span></span><br><span class="line">  <span class="built_in">local</span> target_w target_h label</span><br><span class="line"></span><br><span class="line">  <span class="keyword">case</span> <span class="string">&quot;<span class="variable">$profile</span>&quot;</span> <span class="keyword">in</span></span><br><span class="line">    macbook)</span><br><span class="line">      target_w=<span class="string">&quot;<span class="variable">$MBA_W</span>&quot;</span></span><br><span class="line">      target_h=<span class="string">&quot;<span class="variable">$MBA_H</span>&quot;</span></span><br><span class="line">      label=<span class="string">&quot;MacBook&quot;</span></span><br><span class="line">      ;;</span><br><span class="line">    ipad|*)</span><br><span class="line">      target_w=<span class="string">&quot;<span class="variable">$IPAD_W</span>&quot;</span></span><br><span class="line">      target_h=<span class="string">&quot;<span class="variable">$IPAD_H</span>&quot;</span></span><br><span class="line">      label=<span class="string">&quot;iPad&quot;</span></span><br><span class="line">      ;;</span><br><span class="line">  <span class="keyword">esac</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">local</span> target_res=<span class="string">&quot;<span class="variable">$&#123;target_w&#125;</span>x<span class="variable">$&#123;target_h&#125;</span>&quot;</span></span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> [ ! -x <span class="string">&quot;<span class="variable">$VDISP_BIN</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;錯誤：找不到虛擬螢幕執行檔 <span class="variable">$&#123;VDISP_BIN&#125;</span>。&quot;</span></span><br><span class="line">    <span class="built_in">return</span> 1</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  save_current_layout</span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> is_vdisp_running || [ -n <span class="string">&quot;<span class="subst">$(get_vdisp_persistent_id)</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    stop_vdisp</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">log</span> <span class="string">&quot;啟動 <span class="variable">$&#123;label&#125;</span> 專屬虛擬螢幕（<span class="variable">$&#123;target_res&#125;</span> HiDPI）...&quot;</span></span><br><span class="line">  <span class="string">&quot;<span class="variable">$VDISP_BIN</span>&quot;</span> <span class="string">&quot;<span class="variable">$target_w</span>&quot;</span> <span class="string">&quot;<span class="variable">$target_h</span>&quot;</span> <span class="string">&quot;<span class="variable">$VDISP_HIDPI</span>&quot;</span> <span class="string">&quot;<span class="variable">$&#123;label&#125;</span> Virtual&quot;</span> &gt;&gt; <span class="string">&quot;<span class="variable">$LOG_FILE</span>&quot;</span> 2&gt;&amp;1 &amp;</span><br><span class="line">  <span class="built_in">local</span> vpid=$!</span><br><span class="line">  <span class="built_in">printf</span> <span class="string">&#x27;%s\n&#x27;</span> <span class="string">&quot;<span class="variable">$vpid</span>&quot;</span> &gt; <span class="string">&quot;<span class="variable">$VDISP_PID_FILE</span>&quot;</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">local</span> vdisp_id=<span class="string">&quot;&quot;</span></span><br><span class="line">  <span class="built_in">local</span> i</span><br><span class="line">  <span class="keyword">for</span> i <span class="keyword">in</span> 1 2 3 4 5 6 7 8 9 10; <span class="keyword">do</span></span><br><span class="line">    vdisp_id=<span class="string">&quot;<span class="subst">$(get_vdisp_persistent_id)</span>&quot;</span></span><br><span class="line">    <span class="keyword">if</span> [ -n <span class="string">&quot;<span class="variable">$vdisp_id</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">      <span class="built_in">break</span></span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">    <span class="built_in">sleep</span> 0.5</span><br><span class="line">  <span class="keyword">done</span></span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> [ -z <span class="string">&quot;<span class="variable">$vdisp_id</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;錯誤：虛擬螢幕未能於時間內向 macOS 註冊，取消切換。&quot;</span></span><br><span class="line">    stop_vdisp</span><br><span class="line">    <span class="built_in">return</span> 1</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">log</span> <span class="string">&quot;已偵測到虛擬螢幕 ID：<span class="variable">$&#123;vdisp_id&#125;</span>，開始與主螢幕鏡像為 <span class="variable">$&#123;target_res&#125;</span>...&quot;</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">local</span> mirror_arg=<span class="string">&quot;id:<span class="variable">$&#123;vdisp_id&#125;</span>+<span class="variable">$&#123;MAIN_DISPLAY_ID&#125;</span> res:<span class="variable">$&#123;target_res&#125;</span> hz:<span class="variable">$&#123;VDISP_HZ&#125;</span> color_depth:4 enabled:true scaling:<span class="variable">$&#123;VDISP_SCALING&#125;</span> origin:(0,0) degree:0&quot;</span></span><br><span class="line">  <span class="built_in">local</span> args=()</span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> [ -s <span class="string">&quot;<span class="variable">$RESTORE_FILE</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">local</span> line</span><br><span class="line">    <span class="built_in">local</span> replaced=0</span><br><span class="line">    <span class="keyword">while</span> IFS= <span class="built_in">read</span> -r line; <span class="keyword">do</span></span><br><span class="line">      [ -z <span class="string">&quot;<span class="variable">$line</span>&quot;</span> ] &amp;&amp; <span class="built_in">continue</span></span><br><span class="line">      <span class="keyword">if</span> [[ <span class="string">&quot;<span class="variable">$line</span>&quot;</span> == *<span class="string">&quot;id:<span class="variable">$&#123;MAIN_DISPLAY_ID&#125;</span>&quot;</span>* ]]; <span class="keyword">then</span></span><br><span class="line">        args+=(<span class="string">&quot;<span class="variable">$mirror_arg</span>&quot;</span>)</span><br><span class="line">        replaced=1</span><br><span class="line">      <span class="keyword">else</span></span><br><span class="line">        args+=(<span class="string">&quot;<span class="variable">$line</span>&quot;</span>)</span><br><span class="line">      <span class="keyword">fi</span></span><br><span class="line">    <span class="keyword">done</span> &lt; <span class="string">&quot;<span class="variable">$RESTORE_FILE</span>&quot;</span></span><br><span class="line">    <span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$replaced</span>&quot;</span> -eq 0 ]; <span class="keyword">then</span></span><br><span class="line">      args=(<span class="string">&quot;<span class="variable">$mirror_arg</span>&quot;</span> <span class="string">&quot;<span class="variable">$&#123;args[@]&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    args=(<span class="string">&quot;<span class="variable">$mirror_arg</span>&quot;</span>)</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> <span class="string">&quot;<span class="variable">$DISPLAYPLACER</span>&quot;</span> <span class="string">&quot;<span class="variable">$&#123;args[@]&#125;</span>&quot;</span>; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;已成功切換至 <span class="variable">$&#123;label&#125;</span> 滿版模式（<span class="variable">$&#123;target_res&#125;</span> HiDPI）。&quot;</span></span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;錯誤：鏡像切換失敗（exit=$?），關閉虛擬螢幕並還原。&quot;</span></span><br><span class="line">    stop_vdisp</span><br><span class="line">    <span class="built_in">return</span> 1</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">restore_normal</span></span>() &#123;</span><br><span class="line">  <span class="built_in">log</span> <span class="string">&quot;RustDesk 已斷線，移除虛擬螢幕並恢復寬螢幕設定...&quot;</span></span><br><span class="line">  stop_vdisp</span><br><span class="line"></span><br><span class="line">  <span class="built_in">local</span> args=()</span><br><span class="line">  <span class="keyword">if</span> [ -s <span class="string">&quot;<span class="variable">$RESTORE_FILE</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">local</span> line</span><br><span class="line">    <span class="keyword">while</span> IFS= <span class="built_in">read</span> -r line; <span class="keyword">do</span></span><br><span class="line">      [ -n <span class="string">&quot;<span class="variable">$line</span>&quot;</span> ] &amp;&amp; args+=(<span class="string">&quot;<span class="variable">$line</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">done</span> &lt; <span class="string">&quot;<span class="variable">$RESTORE_FILE</span>&quot;</span></span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    args=(<span class="string">&quot;<span class="variable">$&#123;FALLBACK_NORMAL_ARGS[@]&#125;</span>&quot;</span>)</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> <span class="string">&quot;<span class="variable">$DISPLAYPLACER</span>&quot;</span> <span class="string">&quot;<span class="variable">$&#123;args[@]&#125;</span>&quot;</span>; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;已成功恢復寬螢幕設定。&quot;</span></span><br><span class="line">    <span class="built_in">rm</span> -f <span class="string">&quot;<span class="variable">$RESTORE_FILE</span>&quot;</span></span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    <span class="built_in">log</span> <span class="string">&quot;警告：依備份恢復失敗，嘗試使用保底設定...&quot;</span></span><br><span class="line">    <span class="string">&quot;<span class="variable">$DISPLAYPLACER</span>&quot;</span> <span class="string">&quot;<span class="variable">$&#123;FALLBACK_NORMAL_ARGS[@]&#125;</span>&quot;</span> &amp;&amp; <span class="built_in">log</span> <span class="string">&quot;已使用保底設定恢復。&quot;</span></span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">case</span> <span class="string">&quot;<span class="variable">$&#123;1:-&#125;</span>&quot;</span> <span class="keyword">in</span></span><br><span class="line">  --ipad)    switch_to_profile <span class="string">&quot;ipad&quot;</span>;    <span class="built_in">exit</span> $? ;;</span><br><span class="line">  --macbook) switch_to_profile <span class="string">&quot;macbook&quot;</span>; <span class="built_in">exit</span> $? ;;</span><br><span class="line">  --normal)  restore_normal;              <span class="built_in">exit</span> $? ;;</span><br><span class="line"><span class="keyword">esac</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> [ ! -x <span class="string">&quot;<span class="variable">$DISPLAYPLACER</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">  <span class="built_in">log</span> <span class="string">&quot;錯誤：找不到 <span class="variable">$&#123;DISPLAYPLACER&#125;</span>，請先安裝 displayplacer。&quot;</span></span><br><span class="line">  <span class="built_in">exit</span> 1</span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">log</span> <span class="string">&quot;RustDesk 智慧多裝置螢幕比例監控已啟動（iPad：<span class="variable">$&#123;IPAD_W&#125;</span>x<span class="variable">$&#123;IPAD_H&#125;</span> HiDPI；MacBook[<span class="variable">$&#123;MACBOOK_IDS&#125;</span>]：<span class="variable">$&#123;MBA_W&#125;</span>x<span class="variable">$&#123;MBA_H&#125;</span> HiDPI）。&quot;</span></span><br><span class="line"></span><br><span class="line">state=<span class="string">&quot;disconnected&quot;</span></span><br><span class="line">connected_for=0</span><br><span class="line">disconnected_for=0</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> ! is_rustdesk_connected &amp;&amp; (is_vdisp_running || [ -n <span class="string">&quot;<span class="subst">$(get_vdisp_persistent_id)</span>&quot;</span> ]); <span class="keyword">then</span></span><br><span class="line">  <span class="built_in">log</span> <span class="string">&quot;偵測到啟動時無 RustDesk 連線但虛擬螢幕仍在執行，自動恢復寬螢幕。&quot;</span></span><br><span class="line">  restore_normal</span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">while</span> <span class="literal">true</span>; <span class="keyword">do</span></span><br><span class="line">  <span class="keyword">if</span> is_rustdesk_connected; <span class="keyword">then</span></span><br><span class="line">    disconnected_for=0</span><br><span class="line">    <span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$state</span>&quot;</span> = <span class="string">&quot;disconnected&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">      connected_for=$((connected_for + POLL_INTERVAL))</span><br><span class="line">      <span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$connected_for</span>&quot;</span> -ge <span class="string">&quot;<span class="variable">$CONNECT_DEBOUNCE</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">        <span class="built_in">log</span> <span class="string">&quot;偵測到 RustDesk 連入，開始辨識來源裝置...&quot;</span></span><br><span class="line">        target_profile=<span class="string">&quot;<span class="subst">$(resolve_profile_for_current_peer)</span>&quot;</span></span><br><span class="line">        <span class="keyword">if</span> switch_to_profile <span class="string">&quot;<span class="variable">$target_profile</span>&quot;</span>; <span class="keyword">then</span></span><br><span class="line">          state=<span class="string">&quot;connected&quot;</span></span><br><span class="line">        <span class="keyword">fi</span></span><br><span class="line">        connected_for=0</span><br><span class="line">      <span class="keyword">fi</span></span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    connected_for=0</span><br><span class="line">    <span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$state</span>&quot;</span> = <span class="string">&quot;connected&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">      disconnected_for=$((disconnected_for + POLL_INTERVAL))</span><br><span class="line">      <span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$disconnected_for</span>&quot;</span> -ge <span class="string">&quot;<span class="variable">$DISCONNECT_DEBOUNCE</span>&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">        restore_normal</span><br><span class="line">        state=<span class="string">&quot;disconnected&quot;</span></span><br><span class="line">        disconnected_for=0</span><br><span class="line">      <span class="keyword">fi</span></span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line">  <span class="built_in">sleep</span> <span class="string">&quot;<span class="variable">$POLL_INTERVAL</span>&quot;</span></span><br><span class="line"><span class="keyword">done</span></span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line"><span class="built_in">chmod</span> +x ~/Library/Scripts/rustdesk-display-switch.sh</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>提示</strong>：編輯完成後可用 <code>nano ~/Library/Scripts/rustdesk-display-switch.sh</code> 填入你的 <code>MAIN_DISPLAY_ID</code>、<code>MACBOOK_IDS</code> 與 <code>FALLBACK_NORMAL_ARGS</code>。</p>
+</blockquote>
+<hr>
+<h3 id="步驟-5：設定-LaunchAgent-開機自動常駐"><a href="#步驟-5：設定-LaunchAgent-開機自動常駐" class="headerlink" title="步驟 5：設定 LaunchAgent 開機自動常駐"></a>步驟 5：設定 <code>LaunchAgent</code> 開機自動常駐</h3><p>建立 <code>~/Library/LaunchAgents/com.local.rustdesk-display-switch.plist</code>（指令會自動帶入你目前的 <code>$HOME</code> 路徑，不需手動改使用者名稱）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/Library/LaunchAgents</span><br><span class="line"></span><br><span class="line"><span class="built_in">cat</span> &lt;&lt; <span class="string">EOF &gt; ~/Library/LaunchAgents/com.local.rustdesk-display-switch.plist</span></span><br><span class="line"><span class="string">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span></span><br><span class="line"><span class="string">&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;</span></span><br><span class="line"><span class="string">&lt;plist version=&quot;1.0&quot;&gt;</span></span><br><span class="line"><span class="string">&lt;dict&gt;</span></span><br><span class="line"><span class="string">  &lt;key&gt;Label&lt;/key&gt;</span></span><br><span class="line"><span class="string">  &lt;string&gt;com.local.rustdesk-display-switch&lt;/string&gt;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">  &lt;key&gt;ProgramArguments&lt;/key&gt;</span></span><br><span class="line"><span class="string">  &lt;array&gt;</span></span><br><span class="line"><span class="string">    &lt;string&gt;/bin/bash&lt;/string&gt;</span></span><br><span class="line"><span class="string">    &lt;string&gt;$&#123;HOME&#125;/Library/Scripts/rustdesk-display-switch.sh&lt;/string&gt;</span></span><br><span class="line"><span class="string">  &lt;/array&gt;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">  &lt;key&gt;EnvironmentVariables&lt;/key&gt;</span></span><br><span class="line"><span class="string">  &lt;dict&gt;</span></span><br><span class="line"><span class="string">    &lt;key&gt;PATH&lt;/key&gt;</span></span><br><span class="line"><span class="string">    &lt;string&gt;/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin&lt;/string&gt;</span></span><br><span class="line"><span class="string">  &lt;/dict&gt;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">  &lt;key&gt;LimitLoadToSessionType&lt;/key&gt;</span></span><br><span class="line"><span class="string">  &lt;string&gt;Aqua&lt;/string&gt;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">  &lt;key&gt;RunAtLoad&lt;/key&gt;</span></span><br><span class="line"><span class="string">  &lt;true/&gt;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">  &lt;key&gt;KeepAlive&lt;/key&gt;</span></span><br><span class="line"><span class="string">  &lt;true/&gt;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">  &lt;key&gt;StandardOutPath&lt;/key&gt;</span></span><br><span class="line"><span class="string">  &lt;string&gt;$&#123;HOME&#125;/Library/Logs/rustdesk-display-switch.log&lt;/string&gt;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">  &lt;key&gt;StandardErrorPath&lt;/key&gt;</span></span><br><span class="line"><span class="string">  &lt;string&gt;$&#123;HOME&#125;/Library/Logs/rustdesk-display-switch.log&lt;/string&gt;</span></span><br><span class="line"><span class="string">&lt;/dict&gt;</span></span><br><span class="line"><span class="string">&lt;/plist&gt;</span></span><br><span class="line"><span class="string">EOF</span></span><br></pre></td></tr></table></figure>
+
+<p>載入並啟動背景常駐服務：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">launchctl bootstrap <span class="string">&quot;gui/<span class="subst">$(id -u)</span>&quot;</span> ~/Library/LaunchAgents/com.local.rustdesk-display-switch.plist</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="步驟-6：開啟-macOS「輔助使用」權限-amp-設定用戶端「自適應」（最重要！）"><a href="#步驟-6：開啟-macOS「輔助使用」權限-amp-設定用戶端「自適應」（最重要！）" class="headerlink" title="步驟 6：開啟 macOS「輔助使用」權限 &amp; 設定用戶端「自適應」（最重要！）"></a>步驟 6：開啟 macOS「輔助使用」權限 &amp; 設定用戶端「自適應」（最重要！）</h3><p>這兩個 GUI 設定缺一不可，請參考下圖完成：</p>
+<p><img src="/image/IT/20261203/03-settings-guide.jpg" alt="macOS 輔助使用權限與 RustDesk 自適應設定"></p>
+<h4 id="A-在被控端-Mac（Mac-mini）開啟「輔助使用」權限"><a href="#A-在被控端-Mac（Mac-mini）開啟「輔助使用」權限" class="headerlink" title="A. 在被控端 Mac（Mac mini）開啟「輔助使用」權限"></a>A. 在被控端 Mac（Mac mini）開啟「輔助使用」權限</h4><ol>
+<li>打開 <strong>系統設定</strong> → <strong>隱私權與安全性</strong> → 右側往下滑點進 <strong>輔助使用（Accessibility）</strong>。<br><em>(也可在終端機執行 <code>open &quot;x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility&quot;</code> 直接跳轉)</em></li>
+<li>點擊左下角 **<code>+</code>**，在選檔視窗按下快捷鍵 **<code>⌘ Command + ⇧ Shift + G</code>**，分別加入以下兩個檔案並確認開關為 <strong>開啟</strong>：<ul>
+<li><code>~/Library/Scripts/rustdesk-display-switch.sh</code> 對應的偵測工具：<code>/Users/&lt;你的使用者名稱&gt;/Library/Scripts/rustdesk-peer-detect</code></li>
+<li><code>/bin/bash</code>（因為 <code>LaunchAgent</code> 是透過 <code>/bin/bash</code> 執行腳本，macOS 會連帶檢查 <code>/bin/bash</code> 的權限）</li>
+</ul>
+</li>
+</ol>
+<h4 id="B-在連線端（iPad-x2F-MacBook）將-RustDesk-顯示設為「自適應」"><a href="#B-在連線端（iPad-x2F-MacBook）將-RustDesk-顯示設為「自適應」" class="headerlink" title="B. 在連線端（iPad &#x2F; MacBook）將 RustDesk 顯示設為「自適應」"></a>B. 在連線端（iPad &#x2F; MacBook）將 RustDesk 顯示設為「自適應」</h4><ul>
+<li>連線成功後，點擊 RustDesk 工具列的 <strong>顯示（螢幕圖示）</strong> → 選擇 <strong>「自適應（Adaptive）」</strong>。</li>
+<li><strong>這一步非常重要</strong>：由於虛擬螢幕採用 Retina HiDPI（例如 <code>1680×1050</code> HiDPI 實際輸出像素為 <code>3360×2100</code>），如果用戶端維持「原始大小」，畫面會超出螢幕尺寸而被裁切或看起來「沒有變化」；切到「自適應」後就會完美縮放成滿版且字體極度銳利！</li>
+</ul>
+<hr>
+<h2 id="四、常用管理與除錯指令"><a href="#四、常用管理與除錯指令" class="headerlink" title="四、常用管理與除錯指令"></a>四、常用管理與除錯指令</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 即時查看自動切換與辨識紀錄（也能用來查剛連入裝置的 RustDesk ID）</span></span><br><span class="line"><span class="built_in">tail</span> -f ~/Library/Logs/rustdesk-display-switch.log</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 手動測試三種模式</span></span><br><span class="line">~/Library/Scripts/rustdesk-display-switch.sh --ipad</span><br><span class="line">~/Library/Scripts/rustdesk-display-switch.sh --macbook</span><br><span class="line">~/Library/Scripts/rustdesk-display-switch.sh --normal</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 修改腳本中的解析度或裝置 ID 後，重新啟動背景服務</span></span><br><span class="line">launchctl kickstart -k <span class="string">&quot;gui/<span class="subst">$(id -u)</span>/com.local.rustdesk-display-switch&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 暫時停用背景常駐服務</span></span><br><span class="line">launchctl bootout <span class="string">&quot;gui/<span class="subst">$(id -u)</span>&quot;</span> ~/Library/LaunchAgents/com.local.rustdesk-display-switch.plist</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="五、常見問題（FAQ）"><a href="#五、常見問題（FAQ）" class="headerlink" title="五、常見問題（FAQ）"></a>五、常見問題（FAQ）</h2><h3 id="Q1：連上後-Mac-mini-的實體寬螢幕畫面看起來被拉扁，這樣正常嗎？"><a href="#Q1：連上後-Mac-mini-的實體寬螢幕畫面看起來被拉扁，這樣正常嗎？" class="headerlink" title="Q1：連上後 Mac mini 的實體寬螢幕畫面看起來被拉扁，這樣正常嗎？"></a>Q1：連上後 Mac mini 的實體寬螢幕畫面看起來被拉扁，這樣正常嗎？</h3><p><strong>完全正常！</strong> 因為實體 21:9 寬螢幕正在鏡像 <code>1.44:1</code> 或 <code>16:10</code> 的虛擬螢幕，部分實體螢幕會把畫面橫向撐滿。但你在 <strong>iPad &#x2F; MacBook 端看到的比例是完全正確且無變形的</strong>，斷線後 4 秒實體螢幕也會立刻恢復正常 21:9。</p>
+<h3 id="Q2：為什麼-MacBook-連上後，日誌顯示已切換為-1680×1050-HiDPI，但畫面看起來沒變？"><a href="#Q2：為什麼-MacBook-連上後，日誌顯示已切換為-1680×1050-HiDPI，但畫面看起來沒變？" class="headerlink" title="Q2：為什麼 MacBook 連上後，日誌顯示已切換為 1680×1050 HiDPI，但畫面看起來沒變？"></a>Q2：為什麼 MacBook 連上後，日誌顯示已切換為 <code>1680×1050</code> HiDPI，但畫面看起來沒變？</h3><p>請確認 <strong>MacBook 端 RustDesk 的顯示模式已切換為「自適應（Adaptive）」</strong>（見步驟 6B），並切換至全螢幕模式即可完整呈現 16:10 滿版。</p>
+<h3 id="Q3：怎麼知道每台裝置的-RustDesk-ID？"><a href="#Q3：怎麼知道每台裝置的-RustDesk-ID？" class="headerlink" title="Q3：怎麼知道每台裝置的 RustDesk ID？"></a>Q3：怎麼知道每台裝置的 RustDesk ID？</h3><p>除了在各裝置的 RustDesk App 主畫面查看外，也可以直接用裝置連入一次後，查看 Mac mini 的日誌：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">grep <span class="string">&quot;辨識到來源裝置&quot;</span> ~/Library/Logs/rustdesk-display-switch.log</span><br></pre></td></tr></table></figure>
+<p>裡面會直接印出該裝置的 RustDesk ID，複製貼進腳本的 <code>MACBOOK_IDS</code> 或 <code>IPAD_IDS</code> 即可。</p>
+<h3 id="Q4：如果遠端使用到一半突然重開機，Mac-mini-會卡在虛擬螢幕解析度嗎？"><a href="#Q4：如果遠端使用到一半突然重開機，Mac-mini-會卡在虛擬螢幕解析度嗎？" class="headerlink" title="Q4：如果遠端使用到一半突然重開機，Mac mini 會卡在虛擬螢幕解析度嗎？"></a>Q4：如果遠端使用到一半突然重開機，Mac mini 會卡在虛擬螢幕解析度嗎？</h3><p><strong>不會。</strong> <code>CGVirtualDisplay</code> 是跟隨程式生命週期存在的，重開機後虛擬螢幕會自動消失；此外腳本在 <code>LaunchAgent</code> 啟動時也會自我檢查，若目前無 RustDesk 連線但偵測到殘留虛擬螢幕，會自動清除並還原寬螢幕。</p>
+<h3 id="Q5：如果不想開啟-macOS「輔助使用」權限，還有別的方法區分裝置嗎？"><a href="#Q5：如果不想開啟-macOS「輔助使用」權限，還有別的方法區分裝置嗎？" class="headerlink" title="Q5：如果不想開啟 macOS「輔助使用」權限，還有別的方法區分裝置嗎？"></a>Q5：如果不想開啟 macOS「輔助使用」權限，還有別的方法區分裝置嗎？</h3><p><strong>有的！</strong> <code>RustDesk</code> 伺服器日誌（<code>~/Library/Logs/RustDesk/server/RustDesk_rCURRENT.log</code>）會即時記錄用戶端送來的 <code>custom_fps</code> 設定。你可以在 MacBook 的 RustDesk 將自訂 FPS 設為 <code>60</code>、iPad 維持 <code>30</code>，改用讀取日誌中的 <code>custom_fps</code> 數值來區分裝置，完全不需要輔助使用權限。</p>
+
+      
+    </div>
+    
+    
+    
+
+    
+
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96/" rel="tag"># 自動化</a>
+          
+        </div>
+      
+
+      
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2026/08/22/%E6%9B%BC%E8%B0%B7%E6%B8%85%E9%82%81%E8%87%AA%E7%94%B1%E8%A1%8C/" rel="next" title="曼谷清邁自由行">
+                <i class="fa fa-chevron-left"></i> 曼谷清邁自由行
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+
+    <div class="post-spread">
+      
+    </div>
+  </div>
+
+
+          </div>
+          
+
+
+          
+<script src="https://utteranc.es/client.js"
+        repo="CHIUNGTA/CHIUNGTA.github.io"
+        issue-term="pathname"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+</script>
+
+  
+
+
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap">
+            文章目錄
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview-wrap">
+            本站概覽
+          </li>
+        </ul>
+      
+
+      <section class="site-overview-wrap sidebar-panel">
+        <div class="site-overview">
+          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+            
+              <img class="site-author-image" itemprop="image"
+                src="/uploads/temp.jpg"
+                alt="老達" />
+            
+              <p class="site-author-name" itemprop="name">老達</p>
+              <p class="site-description motion-element" itemprop="description">一個喜歡程式碼(無料最高)/投資/健身的老達</p>
+          </div>
+
+          <nav class="site-state motion-element">
+
+            
+              <div class="site-state-item site-state-posts">
+              
+                <a href="/archives/">
+              
+                  <span class="site-state-item-count">12</span>
+                  <span class="site-state-item-name">文章</span>
+                </a>
+              </div>
+            
+
+            
+              
+              
+              <div class="site-state-item site-state-categories">
+                <a href="/categories/index.html">
+                  <span class="site-state-item-count">2</span>
+                  <span class="site-state-item-name">分類</span>
+                </a>
+              </div>
+            
+
+            
+              
+              
+              <div class="site-state-item site-state-tags">
+                <a href="/tags/index.html">
+                  <span class="site-state-item-count">15</span>
+                  <span class="site-state-item-name">標籤</span>
+                </a>
+              </div>
+            
+
+          </nav>
+
+          
+
+          
+            <div class="links-of-author motion-element">
+                
+                  <span class="links-of-author-item">
+                    <a href="https://github.com/CHIUNGTA" target="_blank" title="GitHub">
+                      
+                        <i class="fa fa-fw fa-github"></i>GitHub</a>
+                  </span>
+                
+                  <span class="links-of-author-item">
+                    <a href="mailto:mentha5681@gmail.com" target="_blank" title="E-Mail">
+                      
+                        <i class="fa fa-fw fa-envelope"></i>E-Mail</a>
+                  </span>
+                
+            </div>
+          
+
+          
+          
+
+          
+          
+
+          
+
+        </div>
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Mac-mini-%E5%AF%AC%E8%9E%A2%E5%B9%95%E4%BD%BF%E7%94%A8-RustDesk-%E9%81%A0%E7%AB%AF%E9%80%A3%E7%B7%9A%EF%BC%9A%E5%85%8D%E8%B2%BB%E8%87%AA%E5%8B%95%E8%BE%A8%E8%AD%98-iPad-x2F-MacBook-%E4%B8%A6%E5%88%87%E6%8F%9B%E6%BB%BF%E7%89%88-HiDPI-%E8%A7%A3%E6%9E%90%E5%BA%A6%E6%95%99%E5%AD%B8"><span class="nav-number">1.</span> <span class="nav-text">Mac mini 寬螢幕使用 RustDesk 遠端連線：免費自動辨識 iPad &#x2F; MacBook 並切換滿版 HiDPI 解析度教學</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%97%9B%E9%BB%9E%E8%88%87%E8%A7%A3%E6%B1%BA%E6%80%9D%E8%B7%AF"><span class="nav-number">1.1.</span> <span class="nav-text">一、痛點與解決思路</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E9%80%99%E5%A5%97%E5%85%8D%E8%B2%BB%E6%96%B9%E6%A1%88%E8%83%BD%E5%AE%8C%E7%BE%8E%E8%A7%A3%E6%B1%BA%EF%BC%9F"><span class="nav-number">1.1.1.</span> <span class="nav-text">為什麼這套免費方案能完美解決？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%BA%8B%E5%89%8D%E6%BA%96%E5%82%99"><span class="nav-number">1.2.</span> <span class="nav-text">二、事前準備</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%AE%8C%E6%95%B4%E8%A8%AD%E5%AE%9A%E6%AD%A5%E9%A9%9F"><span class="nav-number">1.3.</span> <span class="nav-text">三、完整設定步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-1%EF%BC%9A%E5%AE%89%E8%A3%9D-displayplacer-%E4%B8%A6%E6%9F%A5%E5%87%BA%E4%BD%A0%E7%9A%84%E4%B8%BB%E8%9E%A2%E5%B9%95-ID"><span class="nav-number">1.3.1.</span> <span class="nav-text">步驟 1：安裝 displayplacer 並查出你的主螢幕 ID</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-2%EF%BC%9A%E5%BB%BA%E7%AB%8B%E5%8E%9F%E7%94%9F%E8%99%9B%E6%93%AC%E8%9E%A2%E5%B9%95%E5%B0%8F%E7%A8%8B%E5%BC%8F%EF%BC%88ipad-virtual-display%EF%BC%89"><span class="nav-number">1.3.2.</span> <span class="nav-text">步驟 2：建立原生虛擬螢幕小程式（ipad-virtual-display）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-3%EF%BC%9A%E5%BB%BA%E7%AB%8B-RustDesk-%E4%BE%86%E6%BA%90%E8%A3%9D%E7%BD%AE-ID-%E5%81%B5%E6%B8%AC%E5%B0%8F%E7%A8%8B%E5%BC%8F%EF%BC%88rustdesk-peer-detect%EF%BC%89"><span class="nav-number">1.3.3.</span> <span class="nav-text">步驟 3：建立 RustDesk 來源裝置 ID 偵測小程式（rustdesk-peer-detect）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-4%EF%BC%9A%E5%BB%BA%E7%AB%8B%E5%A4%9A%E8%A3%9D%E7%BD%AE%E8%87%AA%E5%8B%95%E5%88%87%E6%8F%9B%E8%85%B3%E6%9C%AC%EF%BC%88rustdesk-display-switch-sh%EF%BC%89"><span class="nav-number">1.3.4.</span> <span class="nav-text">步驟 4：建立多裝置自動切換腳本（rustdesk-display-switch.sh）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B-Apple-%E8%A3%9D%E7%BD%AE%E6%9C%80%E4%BD%B3%E6%BB%BF%E7%89%88-HiDPI-%E8%A7%A3%E6%9E%90%E5%BA%A6%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">1.3.4.1.</span> <span class="nav-text">常見 Apple 裝置最佳滿版 HiDPI 解析度對照表</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-5%EF%BC%9A%E8%A8%AD%E5%AE%9A-LaunchAgent-%E9%96%8B%E6%A9%9F%E8%87%AA%E5%8B%95%E5%B8%B8%E9%A7%90"><span class="nav-number">1.3.5.</span> <span class="nav-text">步驟 5：設定 LaunchAgent 開機自動常駐</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-6%EF%BC%9A%E9%96%8B%E5%95%9F-macOS%E3%80%8C%E8%BC%94%E5%8A%A9%E4%BD%BF%E7%94%A8%E3%80%8D%E6%AC%8A%E9%99%90-amp-%E8%A8%AD%E5%AE%9A%E7%94%A8%E6%88%B6%E7%AB%AF%E3%80%8C%E8%87%AA%E9%81%A9%E6%87%89%E3%80%8D%EF%BC%88%E6%9C%80%E9%87%8D%E8%A6%81%EF%BC%81%EF%BC%89"><span class="nav-number">1.3.6.</span> <span class="nav-text">步驟 6：開啟 macOS「輔助使用」權限 &amp; 設定用戶端「自適應」（最重要！）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#A-%E5%9C%A8%E8%A2%AB%E6%8E%A7%E7%AB%AF-Mac%EF%BC%88Mac-mini%EF%BC%89%E9%96%8B%E5%95%9F%E3%80%8C%E8%BC%94%E5%8A%A9%E4%BD%BF%E7%94%A8%E3%80%8D%E6%AC%8A%E9%99%90"><span class="nav-number">1.3.6.1.</span> <span class="nav-text">A. 在被控端 Mac（Mac mini）開啟「輔助使用」權限</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#B-%E5%9C%A8%E9%80%A3%E7%B7%9A%E7%AB%AF%EF%BC%88iPad-x2F-MacBook%EF%BC%89%E5%B0%87-RustDesk-%E9%A1%AF%E7%A4%BA%E8%A8%AD%E7%82%BA%E3%80%8C%E8%87%AA%E9%81%A9%E6%87%89%E3%80%8D"><span class="nav-number">1.3.6.2.</span> <span class="nav-text">B. 在連線端（iPad &#x2F; MacBook）將 RustDesk 顯示設為「自適應」</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%B8%B8%E7%94%A8%E7%AE%A1%E7%90%86%E8%88%87%E9%99%A4%E9%8C%AF%E6%8C%87%E4%BB%A4"><span class="nav-number">1.4.</span> <span class="nav-text">四、常用管理與除錯指令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%EF%BC%88FAQ%EF%BC%89"><span class="nav-number">1.5.</span> <span class="nav-text">五、常見問題（FAQ）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Q1%EF%BC%9A%E9%80%A3%E4%B8%8A%E5%BE%8C-Mac-mini-%E7%9A%84%E5%AF%A6%E9%AB%94%E5%AF%AC%E8%9E%A2%E5%B9%95%E7%95%AB%E9%9D%A2%E7%9C%8B%E8%B5%B7%E4%BE%86%E8%A2%AB%E6%8B%89%E6%89%81%EF%BC%8C%E9%80%99%E6%A8%A3%E6%AD%A3%E5%B8%B8%E5%97%8E%EF%BC%9F"><span class="nav-number">1.5.1.</span> <span class="nav-text">Q1：連上後 Mac mini 的實體寬螢幕畫面看起來被拉扁，這樣正常嗎？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Q2%EF%BC%9A%E7%82%BA%E4%BB%80%E9%BA%BC-MacBook-%E9%80%A3%E4%B8%8A%E5%BE%8C%EF%BC%8C%E6%97%A5%E8%AA%8C%E9%A1%AF%E7%A4%BA%E5%B7%B2%E5%88%87%E6%8F%9B%E7%82%BA-1680%C3%971050-HiDPI%EF%BC%8C%E4%BD%86%E7%95%AB%E9%9D%A2%E7%9C%8B%E8%B5%B7%E4%BE%86%E6%B2%92%E8%AE%8A%EF%BC%9F"><span class="nav-number">1.5.2.</span> <span class="nav-text">Q2：為什麼 MacBook 連上後，日誌顯示已切換為 1680×1050 HiDPI，但畫面看起來沒變？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Q3%EF%BC%9A%E6%80%8E%E9%BA%BC%E7%9F%A5%E9%81%93%E6%AF%8F%E5%8F%B0%E8%A3%9D%E7%BD%AE%E7%9A%84-RustDesk-ID%EF%BC%9F"><span class="nav-number">1.5.3.</span> <span class="nav-text">Q3：怎麼知道每台裝置的 RustDesk ID？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Q4%EF%BC%9A%E5%A6%82%E6%9E%9C%E9%81%A0%E7%AB%AF%E4%BD%BF%E7%94%A8%E5%88%B0%E4%B8%80%E5%8D%8A%E7%AA%81%E7%84%B6%E9%87%8D%E9%96%8B%E6%A9%9F%EF%BC%8CMac-mini-%E6%9C%83%E5%8D%A1%E5%9C%A8%E8%99%9B%E6%93%AC%E8%9E%A2%E5%B9%95%E8%A7%A3%E6%9E%90%E5%BA%A6%E5%97%8E%EF%BC%9F"><span class="nav-number">1.5.4.</span> <span class="nav-text">Q4：如果遠端使用到一半突然重開機，Mac mini 會卡在虛擬螢幕解析度嗎？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Q5%EF%BC%9A%E5%A6%82%E6%9E%9C%E4%B8%8D%E6%83%B3%E9%96%8B%E5%95%9F-macOS%E3%80%8C%E8%BC%94%E5%8A%A9%E4%BD%BF%E7%94%A8%E3%80%8D%E6%AC%8A%E9%99%90%EF%BC%8C%E9%82%84%E6%9C%89%E5%88%A5%E7%9A%84%E6%96%B9%E6%B3%95%E5%8D%80%E5%88%86%E8%A3%9D%E7%BD%AE%E5%97%8E%EF%BC%9F"><span class="nav-number">1.5.5.</span> <span class="nav-text">Q5：如果不想開啟 macOS「輔助使用」權限，還有別的方法區分裝置嗎？</span></a></li></ol></li></ol></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+    <div class="gooAd sidebar-inner" style="display: block;">
+     <!-- Google AdSense start -->
+     <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="fluid"
+     data-ad-layout-key="-gw-3+1f-3d+2z"
+     data-ad-client="ca-pub-5359135355025668"
+     data-ad-slot="6625829740"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+     <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- typeart_ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-5359135355025668"
+     data-ad-slot="7921369588"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+     <!-- Google AdSense end -->
+   </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright">&copy; <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">CHIUNG TA</span>
+
+  
+</div>
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+          <span id="scrollpercent"><span>0</span>%</span>
+        
+      </div>
+    
+
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+  
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/canvas-nest/canvas-nest.min.js"></script>
+  
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=5.1.4"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=5.1.4"></script>
+
+
+
+  
+  
+
+
+  <script type="text/javascript" src="/js/src/affix.js?v=5.1.4"></script>
+
+  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=5.1.4"></script>
+
+
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.4"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.4"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.4"></script>
+
+
+
+  
+
+
+  
+
+
+
+
+	
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+   
+  
+
+  <script type="text/javascript">
+    // Popup Window;
+    var isfetched = false;
+    var isXml = true;
+    // Search DB path;
+    var search_path = "search.xml";
+    if (search_path.length === 0) {
+      search_path = "search.xml";
+    } else if (/json$/i.test(search_path)) {
+      isXml = false;
+    }
+    var path = "/" + search_path;
+    // monitor main search box;
+
+    var onPopupClose = function (e) {
+      $('.popup').hide();
+      $('#local-search-input').val('');
+      $('.search-result-list').remove();
+      $('#no-result').remove();
+      $(".local-search-pop-overlay").remove();
+      $('body').css('overflow', '');
+    }
+
+    function proceedsearch() {
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
+        .css('overflow', 'hidden');
+      $('.search-popup-overlay').click(onPopupClose);
+      $('.popup').toggle();
+      var $localSearchInput = $('#local-search-input');
+      $localSearchInput.attr("autocapitalize", "none");
+      $localSearchInput.attr("autocorrect", "off");
+      $localSearchInput.focus();
+    }
+
+    // search function;
+    var searchFunc = function(path, search_id, content_id) {
+      'use strict';
+
+      // start loading animation
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
+          '<div id="search-loading-icon">' +
+          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
+          '</div>' +
+          '</div>')
+        .css('overflow', 'hidden');
+      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
+
+      $.ajax({
+        url: path,
+        dataType: isXml ? "xml" : "json",
+        async: true,
+        success: function(res) {
+          // get the contents from search data
+          isfetched = true;
+          $('.popup').detach().appendTo('.header-inner');
+          var datas = isXml ? $("entry", res).map(function() {
+            return {
+              title: $("title", this).text(),
+              content: $("content",this).text(),
+              url: $("url" , this).text()
+            };
+          }).get() : res;
+          var input = document.getElementById(search_id);
+          var resultContent = document.getElementById(content_id);
+          var inputEventFunction = function() {
+            var searchText = input.value.trim().toLowerCase();
+            var keywords = searchText.split(/[\s\-]+/);
+            if (keywords.length > 1) {
+              keywords.push(searchText);
+            }
+            var resultItems = [];
+            if (searchText.length > 0) {
+              // perform local searching
+              datas.forEach(function(data) {
+                var isMatch = false;
+                var hitCount = 0;
+                var searchTextCount = 0;
+                var title = data.title.trim();
+                var titleInLowerCase = title.toLowerCase();
+                var content = data.content.trim().replace(/<[^>]+>/g,"");
+                var contentInLowerCase = content.toLowerCase();
+                var articleUrl = decodeURIComponent(data.url);
+                var indexOfTitle = [];
+                var indexOfContent = [];
+                // only match articles with not empty titles
+                if(title != '') {
+                  keywords.forEach(function(keyword) {
+                    function getIndexByWord(word, text, caseSensitive) {
+                      var wordLen = word.length;
+                      if (wordLen === 0) {
+                        return [];
+                      }
+                      var startPosition = 0, position = [], index = [];
+                      if (!caseSensitive) {
+                        text = text.toLowerCase();
+                        word = word.toLowerCase();
+                      }
+                      while ((position = text.indexOf(word, startPosition)) > -1) {
+                        index.push({position: position, word: word});
+                        startPosition = position + wordLen;
+                      }
+                      return index;
+                    }
+
+                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
+                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
+                  });
+                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
+                    isMatch = true;
+                    hitCount = indexOfTitle.length + indexOfContent.length;
+                  }
+                }
+
+                // show search results
+
+                if (isMatch) {
+                  // sort index by position of keyword
+
+                  [indexOfTitle, indexOfContent].forEach(function (index) {
+                    index.sort(function (itemLeft, itemRight) {
+                      if (itemRight.position !== itemLeft.position) {
+                        return itemRight.position - itemLeft.position;
+                      } else {
+                        return itemLeft.word.length - itemRight.word.length;
+                      }
+                    });
+                  });
+
+                  // merge hits into slices
+
+                  function mergeIntoSlice(text, start, end, index) {
+                    var item = index[index.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    var hits = [];
+                    var searchTextCountInSlice = 0;
+                    while (position + word.length <= end && index.length != 0) {
+                      if (word === searchText) {
+                        searchTextCountInSlice++;
+                      }
+                      hits.push({position: position, length: word.length});
+                      var wordEnd = position + word.length;
+
+                      // move to next position of hit
+
+                      index.pop();
+                      while (index.length != 0) {
+                        item = index[index.length - 1];
+                        position = item.position;
+                        word = item.word;
+                        if (wordEnd > position) {
+                          index.pop();
+                        } else {
+                          break;
+                        }
+                      }
+                    }
+                    searchTextCount += searchTextCountInSlice;
+                    return {
+                      hits: hits,
+                      start: start,
+                      end: end,
+                      searchTextCount: searchTextCountInSlice
+                    };
+                  }
+
+                  var slicesOfTitle = [];
+                  if (indexOfTitle.length != 0) {
+                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
+                  }
+
+                  var slicesOfContent = [];
+                  while (indexOfContent.length != 0) {
+                    var item = indexOfContent[indexOfContent.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    // cut out 100 characters
+                    var start = position - 20;
+                    var end = position + 80;
+                    if(start < 0){
+                      start = 0;
+                    }
+                    if (end < position + word.length) {
+                      end = position + word.length;
+                    }
+                    if(end > content.length){
+                      end = content.length;
+                    }
+                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
+                  }
+
+                  // sort slices in content by search text's count and hits' count
+
+                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
+                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
+                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
+                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
+                      return sliceRight.hits.length - sliceLeft.hits.length;
+                    } else {
+                      return sliceLeft.start - sliceRight.start;
+                    }
+                  });
+
+                  // select top N slices in content
+
+                  var upperBound = parseInt('1');
+                  if (upperBound >= 0) {
+                    slicesOfContent = slicesOfContent.slice(0, upperBound);
+                  }
+
+                  // highlight title and content
+
+                  function highlightKeyword(text, slice) {
+                    var result = '';
+                    var prevEnd = slice.start;
+                    slice.hits.forEach(function (hit) {
+                      result += text.substring(prevEnd, hit.position);
+                      var end = hit.position + hit.length;
+                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
+                      prevEnd = end;
+                    });
+                    result += text.substring(prevEnd, slice.end);
+                    return result;
+                  }
+
+                  var resultItem = '';
+
+                  if (slicesOfTitle.length != 0) {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
+                  } else {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
+                  }
+
+                  slicesOfContent.forEach(function (slice) {
+                    resultItem += "<a href='" + articleUrl + "'>" +
+                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
+                      "...</p>" + "</a>";
+                  });
+
+                  resultItem += "</li>";
+                  resultItems.push({
+                    item: resultItem,
+                    searchTextCount: searchTextCount,
+                    hitCount: hitCount,
+                    id: resultItems.length
+                  });
+                }
+              })
+            };
+            if (keywords.length === 1 && keywords[0] === "") {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
+            } else if (resultItems.length === 0) {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
+            } else {
+              resultItems.sort(function (resultLeft, resultRight) {
+                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
+                  return resultRight.searchTextCount - resultLeft.searchTextCount;
+                } else if (resultLeft.hitCount !== resultRight.hitCount) {
+                  return resultRight.hitCount - resultLeft.hitCount;
+                } else {
+                  return resultRight.id - resultLeft.id;
+                }
+              });
+              var searchResultList = '<ul class=\"search-result-list\">';
+              resultItems.forEach(function (result) {
+                searchResultList += result.item;
+              })
+              searchResultList += "</ul>";
+              resultContent.innerHTML = searchResultList;
+            }
+          }
+
+          if ('auto' === 'auto') {
+            input.addEventListener('input', inputEventFunction);
+          } else {
+            $('.search-icon').click(inputEventFunction);
+            input.addEventListener('keypress', function (event) {
+              if (event.keyCode === 13) {
+                inputEventFunction();
+              }
+            });
+          }
+
+          // remove loading animation
+          $(".local-search-pop-overlay").remove();
+          $('body').css('overflow', '');
+
+          proceedsearch();
+        }
+      });
+    }
+
+    // handle and trigger popup window;
+    $('.popup-trigger').click(function(e) {
+      e.stopPropagation();
+      if (isfetched === false) {
+        searchFunc(path, 'local-search-input', 'local-search-result');
+      } else {
+        proceedsearch();
+      };
+    });
+
+    $('.popup-btn-close').click(onPopupClose);
+    $('.popup').click(function(e){
+      e.stopPropagation();
+    });
+    $(document).on('keyup', function (event) {
+      var shouldDismissSearchPopup = event.which === 27 &&
+        $('.search-popup').is(':visible');
+      if (shouldDismissSearchPopup) {
+        onPopupClose();
+      }
+    });
+  </script>
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  
+
+  
+
+  
+
+  
+
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/miku.model.json"},"display":{"position":"right","width":150,"height":300,"hOffset":0,"vOffset":-20},"mobile":{"show":true,"scale":0.5},"log":false});</script></body>
+</html>
